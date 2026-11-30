@@ -43,3 +43,13 @@
 本機暫存檢查腳本及輸出不隨 Git 移轉，因此必要檢查摘要保存在本紀錄。這次是文件與範本演練，未驗證另一位維護者的帳號或檔案權限，沒有重新讀取所有歷史來源；不宣稱舊驗收代表當前線上狀態。
 
 本機檢查完成後，最小接續動作是查看本次 PR 最新提交的 CI：需要可讀取該 repo／run 的權限，以 test、worker 均通過為判準；若讀不到就記錄未知，不以核取方塊代替。合併後不需要因文件變更部署網站。
+
+## 追加：首版 CI 完成證據
+
+- 觀察時間：`2026-11-30T13:39:54+08:00`（Asia/Taipei），執行目錄為本次 repo 根目錄。
+- [PR #17](https://github.com/cjw9223233/PMOT/pull/17)；[run 46360990949](https://github.com/cjw9223233/PMOT/actions/runs/46360990949)，attempt 1。
+- 已驗證 commit：`83d93a5968e2732e438019d5c1f7bc6f17fe7fae`；此結果綁定首版提交，不宣稱涵蓋其後新增的驗收文字。
+- 實際命令：`gh run watch 46360990949 --exit-status --interval 5`；結束碼 0。再以 `gh run view 46360990949 --json headSha,status,conclusion,jobs` 讀取結果，結束碼 0；status 為 completed，conclusion 為 success，test 與 worker 均成功。
+- CI 實際步驟：repo 根目錄執行 `python -m unittest discover -s tests -v` 與 `python -m pmot build`；cloudflare 目錄執行 `npm ci`、`npm test`、`npm run dry-run`，均成功。個別 shell 結束碼未由本次 JSON 查詢提供，故不另猜填；完整步驟保留於上述 run。
+- 前後狀態：首版本機檢查不能證明目標環境 CI；本次讀取固定 run 後已確認該提交 CI 通過。未改寫先前觀察時間，也不推論網站已部署。
+- 最小接續：查核 PR 最新提交的檢查，若均通過則 Squash 合併並同步 main；不以首版 run 代替後續提交的 CI。
