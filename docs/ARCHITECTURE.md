@@ -75,7 +75,7 @@ flowchart TD
 | `site/data/reports.json` | 所有可選報告的清單；正常發佈後按產出時間由新至舊排序。 |
 | `site/index.html` | 包含最近報告的完整首頁，即使 JavaScript 無法載入仍能閱讀內容。 |
 | `site/data/delivery.json` | 打包時的 pending 交付資料與時間，隨網站部署。 |
-| `.pmot/deployment.json` | Pages 成功後才寫回 main 的收據；前端另外讀其公開內容以確認完成時間。 |
+| `.pmot/deployment.json` | 雙站公開驗證成功後才寫回 main 的收據；前端另外讀其公開內容以確認完成時間。 |
 
 `build_index()` 直接使用清單的第一筆，並不自己重新排序。新報告發佈時，`publish()` 才負責插入與排序。這個差異也讓維護者能透過清單暫時回復舊報告。
 
@@ -97,3 +97,7 @@ flowchart TD
 ## 目前的系統邊界
 
 來源成功與失敗各自保留；交易日無法確認時整次停止。檔案發佈目前依序寫入，尚非整批原子操作，寫入中斷仍須人工檢查；不要把來源錯誤的保護邏輯延伸理解成所有檔案故障都能自動恢復。詳見[維運手冊](OPERATIONS.md)與[發展路線](ROADMAP.md)。
+
+## 跨環境邊界
+
+Python 由模組位置推導 repo 根目錄，正式流程不依賴原電腦 D 槽路徑。帳號、網址仍分散於 Worker vars、公開驗證器、前端與 HTML 產生器；詳見 [PORTABILITY](PORTABILITY.md)。平台 Secrets、Variables、Pages 與權限並不由 clone 自動建立，遷移見 [MIGRATION](MIGRATION.md)。長期工作規則由根目錄 [AGENTS](../AGENTS.md) 隨 Git 保存。

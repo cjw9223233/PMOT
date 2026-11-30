@@ -37,7 +37,8 @@ Worker 不自行用星期幾推論台股休市。Actions 的 `prepare` 成功查
 在 PowerShell 進入專案：
 
 ```powershell
-Set-Location D:\Downloads\PMOT\cloudflare
+# 從已下載專案的根目錄執行；不依賴原電腦路徑
+Set-Location cloudflare
 npm ci
 npm test
 npm run dry-run
