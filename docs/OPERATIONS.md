@@ -83,7 +83,7 @@ gh run view 123456789 --repo cjw9223233/PMOT --log-failed
 1. **Settings → Pages → Source** 應為 **GitHub Actions**。
 2. 確認 `deploy` job 的 `pages: write`、`id-token: write` 與 `github-pages` environment；確認保護規則允許本次 main 執行。
 3. 檢查 build 是否已上傳名為 `github-pages` 的 artifact，以及 deploy 是否依賴 build。
-4. 新資料已 commit、只有 deploy 失敗時，可在該次 run 使用 **Re-run failed jobs** 修復部署。重新執行整個每日流程會產生另一個實際時點的新報告。
+4. 新資料已 commit、只有 deploy 失敗時，可在該次 run 使用 **Re-run failed jobs** 修復部署。重新執行整個每日流程會先核對當日快照與收據；已有快照時重用部署，不會因此自動重抓行情。
 5. GitHub 顯示部署成功而本機仍連不上時，分別記錄「部署結果」與「瀏覽器／網路連線結果」，兩者不能混為一談。
 
 [GitHub Pages 自訂工作流程與部署權限](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
@@ -113,3 +113,7 @@ gh run view 123456789 --repo cjw9223233/PMOT --log-failed
 最近一次逐日核對見 [2026-11-17 排程與時效稽核](audits/2026-11-17-schedules.md)。請分別核對自動／手動觸發、部署成功與 09:00 前完成；Actions 綠燈不代表準時。
 
 目前採每日 08:00、08:17、08:37（Asia/Taipei）三次觸發。當日報告已存在時，先比較部署成功收據，不會直接重抓行情。完整決策、時間欄位與重試步驟見 [每日交付機制](DELIVERY.md)。手動執行也採相同防重複規則；需要重新查詢行情時，須經人工檢查後調整清單，不能把部署重試當作更新報價。
+
+## 維護者與環境交接
+
+專案記憶與長期規則見 [HANDOVER](HANDOVER.md) 及 [AGENTS](../AGENTS.md)；換電腦／帳號依 [MIGRATION](MIGRATION.md)，先讀 [固定值盤點](PORTABILITY.md)。純換電腦不需要停用雲端排程。

@@ -56,7 +56,8 @@ Cloudflare Worker 中的 `GITHUB_TOKEN` 是另外設定的專用 GitHub token，
 需要本機維護時，在 PowerShell 執行：
 
 ```powershell
-Set-Location D:\Downloads\PMOT\cloudflare
+# 從已下載專案的根目錄執行；不依賴原電腦路徑
+Set-Location cloudflare
 npm ci
 npx wrangler login
 npm run whoami
@@ -121,7 +122,8 @@ npm run whoami
 本機先檢查 Worker（不會正式部署）：
 
 ```powershell
-Set-Location D:\Downloads\PMOT\cloudflare
+# 從已下載專案的根目錄執行；不依賴原電腦路徑
+Set-Location cloudflare
 npm ci
 npm test
 npm run dry-run

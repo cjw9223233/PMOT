@@ -2,6 +2,10 @@
 
 沿用已確認的 HTML 版型，將美股三大指數、台積電 ADR、費城半導體、台指期夜盤、美國 10 年期公債殖利率與美元指數整理為單頁網站。
 
+## 長期維護與交接
+
+換 AI 帳號或電腦，先讀 [AGENTS 長期規則](AGENTS.md) 與 [交接入口](docs/HANDOVER.md)。換 GitHub／Cloudflare 帳號前，依 [遷移操作清單](docs/MIGRATION.md) 與 [耦合盤點](docs/PORTABILITY.md) 逐項確認；重要原因記在 [決策紀錄](docs/DECISIONS.md)。規則、文件與證據隨 Git 保存，金鑰另行保管。[本次交接文件驗收](docs/audits/2026-11-30-handover.md)。
+
 ## 第一次進入專案
 
 目標是 30 分鐘內完成「執行測試 → 重建既有報告 → 開啟本機網站」。先依[新手快速上手](docs/GETTING_STARTED.md)操作；只閱讀報告可直接開啟下方網站。
@@ -72,7 +76,7 @@ python -m http.server 8000 --directory site
 - `site/reports/`：每次報告的獨立 HTML；不覆寫歷史報告。
 - `tests/`：交易日、時段、日期、期貨合約、殖利率單位與缺漏保護測試。
 - `docs/`：上手、架構、資料、維運、開發與發展路線文件。
-- `台股開盤前外部市場觀察清單_prompt.md`：完整報告規格；網站內亦提供其副本。
+- `台股開盤前外部市場觀察清單_prompt.md`：完整報告規格；`site/prompt.md` 保留副本，網站不提供 prompt 檢視入口。
 
 初始歷史報告為 2026-11-04 09:08:56 的手動試跑，保留原始資料時點與限制；不是新的自動更新結果。
 

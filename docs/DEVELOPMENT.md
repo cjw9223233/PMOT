@@ -102,3 +102,7 @@ PR 說明包含：修改目的、實際變更、驗證方式／結果、已知�
 - 新依賴或建置方式：同步 `GETTING_STARTED.md`、README 與必要的工作流程。
 - 規格 prompt 變更：確認根目錄版本與 `site/prompt.md` 副本一致；修改文字不會自動修改 Python 邏輯。
 - 既有限制修復：在 `ROADMAP.md` 記錄驗收證據與 PR，不把待辦直接刪到無法追蹤。
+
+## 長期記憶與交接同步
+
+開始修改前讀根目錄 [AGENTS](../AGENTS.md)。規則更新寫 AGENTS、重要取捨寫 [DECISIONS](DECISIONS.md)、環境變更同步 [MIGRATION](MIGRATION.md) 與 [PORTABILITY](PORTABILITY.md)，實際證據寫日期化 audit。檢查方式與交接欄位見 [HANDOVER](HANDOVER.md)。
