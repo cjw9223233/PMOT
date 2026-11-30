@@ -30,6 +30,7 @@
 - 金鑰不寫進 Git、文件、聊天或日誌。只記錄名稱、用途、權限、設定位置及保管責任人；新環境重新登入與設定。
 - 專案根目錄由 checkout 決定；不要要求存在 `D:\Downloads\PMOT`。原始本機 `reports/` 範例不在 Git 時，使用已追蹤 `site/reports/2026-11-04_090856.html` 作視覺參考，不能重用其報價。
 - 使用 `codex/` 工作分支與 PR；保留使用者未提交工作，合併前同步 main 的自動報告。
+- 人工 PR 預設 Squash and merge，合併後刪除完成的工作分支；其他策略需說明理由。操作與例外見 [Git 協作教學](docs/GIT_COLLABORATION.md)。合併不等於部署，按 workflow 路徑與公開驗證判斷。
 
 ## 驗證與記錄
 

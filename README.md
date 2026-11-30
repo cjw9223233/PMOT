@@ -14,6 +14,7 @@
 | --- | --- |
 | 用流程圖看懂全部自動化，以及 Actions、Python、前端與 Codex 的分工 | [自動化流程圖與分工](docs/AUTOMATION.md) |
 | 從零安裝、啟動網站、完成第一個練習 | [新手快速上手](docs/GETTING_STARTED.md) |
+| 看懂 Git、PR、commit、Squash 與合併／部署差異 | [Git 協作新手教學](docs/GIT_COLLABORATION.md) |
 | 依新版 Policies 介面逐步設定 Cloudflare Token、GitHub Secret、部署與維護 | [Cloudflare 部署逐步指南](docs/CLOUDFLARE_DEPLOY_STEP_BY_STEP.md) |
 | 設定 Cloudflare 免費獨立觸發、金鑰、交付查核與驗收 | [Cloudflare 新手設定](docs/CLOUDFLARE_SETUP.md) |
 | 理解首頁最新模式、保留歷史選擇與每日雙站部署 | [最新報告網站](docs/LATEST_SITE.md) |
