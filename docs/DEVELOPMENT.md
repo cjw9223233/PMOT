@@ -4,6 +4,8 @@
 
 先完成[快速上手](GETTING_STARTED.md)，確認既有測試與本機網站可運作，再修改功能。
 
+不熟悉 commit、PR 或合併方式，先讀 [Git 協作新手教學](GIT_COLLABORATION.md)，其中包含 PR #15、Squash 提示及合併與部署的實例。
+
 ## 修改入口對照
 
 | 需求 | 主要修改位置 | 一起檢查 |
@@ -24,7 +26,7 @@
 git status --short
 git switch main
 git pull --ff-only
-git switch -c docs/describe-your-change
+git switch -c codex/describe-your-change
 ```
 
 開始前若已有未提交變更，先確認它們的用途與歸屬，不要覆寫或直接切走。本例分支名稱請改成自己的需求，例如 `fix/tx-session-date`。
@@ -77,7 +79,7 @@ git add README.md docs
 git diff --cached --check
 git diff --cached --stat
 git commit -m "Document beginner onboarding and maintenance"
-git push -u origin docs/describe-your-change
+git push -u origin codex/describe-your-change
 gh pr create --base main --title "補齊新手與維護文件" --body-file tmp/pr-description.md
 ```
 

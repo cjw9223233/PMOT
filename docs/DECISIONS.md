@@ -14,6 +14,10 @@
 | D06 | 網站移除兩個 prompt 檢視入口，產生器與既有歷史頁同步移除。 | repo 仍保留需求 Markdown，不代表限制其直接存取。 | [PR #14](https://github.com/cjw9223233/PMOT/pull/14) |
 | D07 | 遷移採清單與逐項驗證，暫不為文件交接重構所有帳號設定。 | 目前換帳號仍須修改多個檔案，不宣稱一鍵轉移。 | [PORTABILITY](PORTABILITY.md) |
 
+## D08：人工 PR 預設 Squash（2026-11-30）
+
+將既有人工合併方式明文化：短期分支處理一項工作，PR 通過檢查後 Squash 為一筆 main 提交，再刪除工作分支。目的是讓主線容易按完整工作追蹤；原始中間提交不逐筆保留在 main，需由 PR 查閱。自動報告維持 Actions 直接提交 main。這是協作規則，本次不修改 GitHub 合併選項或分支保護。教學與部署邊界見 [GIT_COLLABORATION](GIT_COLLABORATION.md)。
+
 ## 新決策範本
 
 ```text
