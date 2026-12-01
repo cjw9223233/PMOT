@@ -1,28 +1,30 @@
 {
-  "event": "workflow_dispatch",
-  "schedule": "",
-  "target_at": "2026-12-01T08:00:00+08:00",
-  "workflow_started_at": "2026-12-01T00:00:29Z",
-  "run_created_at": "2026-12-01T00:00:29Z",
-  "date": "2026-12-01",
+  "event": "schedule",
+  "schedule": "37 8 * * *",
+  "target_at": "2026-12-02T08:00:00+08:00",
+  "workflow_started_at": "2026-12-01T16:37:50Z",
+  "run_created_at": "2026-12-01T16:37:50Z",
+  "date": "2026-12-02",
   "market_state": "open",
-  "trigger_source": "cloudflare",
-  "external_requested_at": "2026-12-01T00:00:24.032Z",
+  "trigger_source": "schedule",
+  "external_requested_at": null,
   "rebuild_only": false,
-  "prepared_at": "2026-12-01T08:00:39+08:00",
-  "decision": "generate",
-  "run_url": "https://github.com/cjw9223233/PMOT/actions/runs/46541537415",
-  "run_id": "46541537415",
+  "prepared_at": "2026-12-02T00:37:57+08:00",
+  "decision": "deploy",
+  "run_url": "https://github.com/cjw9223233/PMOT/actions/runs/46693498252",
+  "run_id": "46693498252",
   "run_attempt": "1",
-  "reason": "今日尚無報告",
+  "trigger_expected_at": "2026-12-02T08:37:00+08:00",
+  "trigger_delay_seconds": 0,
+  "reason": "重用今日快照：尚無相符的成功部署收據",
   "report": {
-    "date": "2026-12-01",
-    "content": "data/2026-12-01_080047.html",
-    "sha256": "17711441d130df820f40c4227ce35ec2e3fdfb0a3c703f4b9f42f760320de8a7",
-    "website_sha256": "a6b50a4fa3d9aaa5e83a19745253e9e836aeb34e36821078182882421116ba2c"
+    "date": "2026-12-02",
+    "content": "data/2026-12-02_000454.html",
+    "sha256": "cc3e7b1058ca33845531fb8115c22712b852d58c7c14917eeed69bd06d284dad",
+    "website_sha256": "3ac2f4cee894b8ca6fc94b876a6ab2f0369d2d32ed30bab2000e225c0f4927ee"
   },
-  "generated_at": "2026-12-01T08:00:47+08:00",
-  "deployment_requested_at": "2026-12-01T08:00:47+08:00",
+  "generated_at": "2026-12-02T00:04:54+08:00",
+  "deployment_requested_at": "2026-12-02T00:38:02+08:00",
   "status": "success",
   "required_targets": [
     "github_pages",
@@ -32,21 +34,21 @@
     "github_pages": {
       "status": "verified",
       "url": "https://cjw9223233.github.io/PMOT",
-      "verified_at": "2026-12-01T00:01:36.983Z",
+      "verified_at": "2026-12-01T16:38:55.210Z",
       "files": 8
     },
     "cloudflare": {
       "status": "verified",
       "url": "https://pmot-independent-trigger.cjw-9223233.workers.dev",
-      "verified_at": "2026-12-01T00:01:37.785Z",
+      "verified_at": "2026-12-01T16:38:56.325Z",
       "files": 8
     }
   },
-  "deployment_completed_at": "2026-12-01T08:01:38+08:00",
+  "deployment_completed_at": "2026-12-02T00:38:58+08:00",
   "timeliness": {
-    "deadline_at": "2026-12-01T09:00:00+08:00",
+    "deadline_at": "2026-12-02T09:00:00+08:00",
     "status": "on_time",
-    "deployment_completed_at": "2026-12-01T08:01:38+08:00",
+    "deployment_completed_at": "2026-12-02T00:38:58+08:00",
     "late_seconds": 0
   }
 }
