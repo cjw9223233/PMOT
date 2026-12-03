@@ -9,6 +9,7 @@ import os
 from .sources import TAIPEI, trading_day
 from .http import Fetcher
 from .render import build_index
+from .schedule import EARLY_REASON, reporting_started, eligible_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = ('github_pages', 'cloudflare')
@@ -46,6 +47,8 @@ def report_identity(site, entry):
 
 def prepare(site, receipt_path, now, event, fetch=None, gate_info=None):
     """push 一律重建；每日／手動先查交易日，再判斷新建、重試或略過。"""
+    if event != 'push' and not reporting_started(now):
+        return 'skip', EARLY_REASON
     if event != 'push':
         gate = trading_day(fetch or Fetcher(now), now)
         if gate_info is not None:
@@ -56,9 +59,9 @@ def prepare(site, receipt_path, now, event, fetch=None, gate_info=None):
     if event == 'push':
         build_index(site)
         return 'deploy', '程式更新：重建既有報告'
-    today = [e for e in entries if e['date'] == now.date().isoformat()]
+    today = [e for e in entries if eligible_snapshot(e, now)]
     if not today:
-        return 'generate', '今日尚無報告'
+        return 'generate', '今日尚無 08:00 後的有效快照'
     latest = max(today, key=lambda e: e['generated_at'])
     build_index(site)
     identity = report_identity(site, latest)  # 缺檔必須報錯，不能假裝已交付。
@@ -94,6 +97,8 @@ def timeliness(receipt, day):
     result.update(status='on_time' if completed < deadline else 'late',
                   deployment_completed_at=completed.isoformat(),
                   late_seconds=max(0, int((completed - deadline).total_seconds())))
+    if not reporting_started(generated):
+        result['status'] = 'premature'
     return result
 
 
@@ -148,7 +153,10 @@ def main():
             minute = int((timing['schedule'] or '0').split()[0])
             slot = scheduled.replace(minute=minute)
             timing['trigger_expected_at'] = slot.isoformat()
-            timing['trigger_delay_seconds'] = max(0, int((datetime.fromisoformat(timing['run_created_at'].replace('Z', '+00:00')) - slot).total_seconds()))
+            offset = int((datetime.fromisoformat(timing['run_created_at'].replace('Z', '+00:00')) - slot).total_seconds())
+            # 負值可能是前一日排程跨日到達；無原始排程日期，不能推定是哪一天。
+            timing['trigger_offset_seconds'] = offset
+            timing['trigger_delay_seconds'] = offset if offset >= 0 else None
         write_json(args.timing, timing)
         gate_info = {}
         try:

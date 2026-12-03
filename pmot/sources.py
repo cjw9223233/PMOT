@@ -9,6 +9,8 @@ from html.parser import HTMLParser
 from urllib.parse import urlencode, quote
 from zoneinfo import ZoneInfo
 import json
+import csv
+import io
 import math
 import re
 import xml.etree.ElementTree as ET
@@ -324,18 +326,54 @@ def parse_treasury(xml, now):
     return {'ok': True, 'symbol': 'US 10Y', 'value': value, 'previous': previous, 'date': d.isoformat(), 'previous_date': prior.isoformat(), 'change': value - previous, 'basis_points': (value - previous) * 100, 'unit': '%', 'time': '官方每日值；精確發布時分未提供', 'status': 'Treasury 10 Yr Par Yield Curve；非即時在券殖利率', 'calculation': '自行計算：百分點差 × 100 ＝ 基點。採官方百分比單位，未對未取得的 ^TNX 做乘除 10 換算。'}
 
 
+def parse_treasury_csv(texts, now):
+    """以欄名讀官方年度 CSV，沿用 XML 的日期、新鮮度與百分點驗證。"""
+    feed = ET.Element('{http://www.w3.org/2005/Atom}feed')
+    records = {}
+    for text in ([texts] if isinstance(texts, str) else texts):
+        reader = csv.DictReader(io.StringIO(text.lstrip('\ufeff')))
+        if not reader.fieldnames or reader.fieldnames.count('Date') != 1 or reader.fieldnames.count('10 Yr') != 1:
+            raise ValueError('Treasury CSV Date/10 Yr headers not confirmed')
+        for row in reader:
+            d = datetime.strptime(row['Date'], '%m/%d/%Y').date()
+            if row['10 Yr'] in (None, '', 'N/A', '.'):
+                continue
+            value = number(row['10 Yr'])
+            if value <= 0 or (d in records and records[d] != value):
+                raise ValueError('Treasury CSV invalid or conflicting yield')
+            records[d] = value
+    for d, value in records.items():
+        entry = ET.SubElement(feed, '{http://www.w3.org/2005/Atom}entry')
+        ET.SubElement(entry, 'NEW_DATE').text = d.isoformat()
+        ET.SubElement(entry, 'BC_10YEAR').text = str(value)
+    return parse_treasury(ET.tostring(feed, encoding='unicode'), now)
+
+
 def treasury(fetch, now):
-    """下載美國資料年度的官方 XML，一月份再合併前一年資料供跨年比較。"""
-    year = now.astimezone(NEW_YORK).year
-    url = TREASURY + '?' + urlencode({'data': 'daily_treasury_yield_curve', 'field_tdr_date_value': year})
-    xml = fetch.text(url)
-    if now.month == 1:
-        prior = TREASURY + '?' + urlencode({'data': 'daily_treasury_yield_curve', 'field_tdr_date_value': year - 1})
-        # 跨年可能只有一筆新年度資料；合併前一年，仍由解析器挑最近兩日。
-        a, b = ET.fromstring(xml), ET.fromstring(fetch.text(prior))
-        a.extend(b.findall('{http://www.w3.org/2005/Atom}entry'))
-        xml = ET.tostring(a, encoding='unicode')
-    r = parse_treasury(xml, now); r['sources'] = [url, 'https://finance.yahoo.com/quote/%5ETNX/']; return r
+    """官方改版後使用年度 CSV，保留舊 XML 作備援；每個日期都使用同一來源口徑。"""
+    local = now.astimezone(NEW_YORK)
+    years = [local.year] + ([local.year - 1] if local.month == 1 else [])
+    errors = []
+    for format in ('csv', 'xml'):
+        urls = [(f'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/'
+                 f'daily-treasury-rate-archives/par-yield-curve-rates-{year}.csv') if format == 'csv'
+                else TREASURY + '?' + urlencode({'data': 'daily_treasury_yield_curve', 'field_tdr_date_value': year})
+                for year in years]
+        try:
+            texts = [fetch.text(url) for url in urls]
+            if format == 'csv':
+                result = parse_treasury_csv(texts, now)
+            else:
+                feed = ET.fromstring(texts[0])
+                for text in texts[1:]:
+                    feed.extend(ET.fromstring(text).findall('{http://www.w3.org/2005/Atom}entry'))
+                result = parse_treasury(ET.tostring(feed, encoding='unicode'), now)
+            result['sources'] = urls + ['https://finance.yahoo.com/quote/%5ETNX/']
+            result['source_format'] = 'Treasury annual ' + format.upper()
+            return result
+        except Exception as exc:
+            errors.append(format.upper() + ': ' + str(exc))
+    raise ValueError('Treasury official data not confirmed: ' + '; '.join(errors))
 
 
 def parse_tx(text, now):

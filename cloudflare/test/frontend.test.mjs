@@ -9,7 +9,7 @@ const latest = {date: '2026-11-25', generated_at: '2026-11-25T08:00:00+08:00', c
 const newer = {date: '2026-11-26', generated_at: '2026-11-26T08:00:00+08:00', content: 'data/newer.html', status: 'partial'};
 const settle = async () => { for (let i = 0; i < 8; i++) await new Promise(resolve => setImmediate(resolve)); };
 
-function setup({list = [latest, old], search = '', index = true} = {}) {
+function setup({list = [latest, old], search = '', index = true, deliveryData = null, receiptData = null} = {}) {
   class Element {
     constructor() { this.listeners = {}; this.textContent = ''; this.value = ''; this.children = []; this.disabled = false; this.hidden = false;
       this.classList = {toggle() {}}; }
@@ -40,6 +40,10 @@ function setup({list = [latest, old], search = '', index = true} = {}) {
         return {ok: true, json: async () => currentList};
       }
       if (deferred.has(url)) return deferred.get(url);
+      if (url === 'data/delivery.json' || url.startsWith('https://raw.githubusercontent.com/')) {
+        const data = url === 'data/delivery.json' ? deliveryData : receiptData;
+        return {ok: !!data, json: async () => data};
+      }
       if (/^data\/(old|latest|newer)\.html$/.test(url)) return {ok: true, text: async () => url};
       return {ok: false, json: async () => null};
     }
@@ -108,4 +112,14 @@ test('hidden page does not poll; foreground refreshes latest; archive never poll
   assert.equal(f.elements['report-content'].children[0], newer.content);
   const archive = setup({index: false}); await settle(); await archive.tick();
   assert.equal(archive.requests.length, 0);
+});
+
+test('an early snapshot is not presented as a valid before-open delivery', async () => {
+  const early = {...latest, generated_at: latest.date + 'T02:42:00+08:00'};
+  const timing = {run_id: '1', run_attempt: '1', generated_at: early.generated_at,
+    report: {date: early.date, content: early.content, sha256: 'a', website_sha256: 'b'}};
+  const confirmed = {...timing, status: 'success', deployment_completed_at: latest.date + 'T08:01:00+08:00'};
+  const f = setup({list: [early], deliveryData: timing, receiptData: confirmed}); await settle();
+  assert.match(f.elements['delivery-status'].children.join(''), /早於 08:00/);
+  assert.doesNotMatch(f.elements['delivery-status'].children.join(''), /09:00 前完成/);
 });

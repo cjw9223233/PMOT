@@ -60,3 +60,9 @@ Actions Summary 與保留 30 天的 timing artifact 提供該次決策及已知�
 發版時先通過本機與 PR CI，再合併 main 驗證 Pages 成功及收據提交；手動再執行一次，確認當日已交付就 skip。接下來三個正常交易日應核對三時槽的實際觸發時間、正常部署後補跑略過，以及公開網站的當日報告日期。這是後續觀察項目，發版當日不能宣稱已完成三日驗收。
 
 排程延遲依據：[GitHub 官方 schedule 說明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。
+
+## 08:00 前的跨日喚醒與快照（2026-12-03 修正）
+
+日常更新與直接 `pmot update` 在台北 08:00 前略過，不查行情、不新增報告；程式改版 build 仍可重建既有內容。今日凌晨快照保留供追查，但 Python 與 Cloudflare 不再將它當作今日已交付，08:00 後須重新查核交易日並建立新快照。有效的 08:00 後 partial 報告仍沿用防重複與重用部署規則，不因部分缺漏無限重抓。
+
+交付時效新增 `premature` 表示快照早於 08:00；即使部署在 09:00 前也不算正式盤前更新。觸發時間早於本日目標時保留有號的 `trigger_offset_seconds`，`trigger_delay_seconds` 留 null，不把跨日或不明排程來源誤記零延遲。原 GitHub 與 Cloudflare 時槽保留。

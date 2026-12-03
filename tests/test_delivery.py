@@ -50,6 +50,59 @@ class DeliveryTests(TestCase):
         return {'status': 'success', 'report': identity, 'targets': {
             'github_pages': {'status': 'verified'}, 'cloudflare': {'status': 'verified'}}}
 
+    def test_before_0800_skips_without_querying_calendar_or_writing_site(self):
+        for hour, minute in ((0, 4), (2, 42), (7, 59)):
+            with self.subTest(hour=hour, minute=minute):
+                early = NOW.replace(hour=hour, minute=minute)
+                with patch('pmot.delivery.trading_day', side_effect=AssertionError('Too early')):
+                    self.assertEqual(prepare(self.site, self.receipt, early, 'schedule')[0], 'skip')
+                self.assertFalse(self.site.exists())
+
+    def test_early_snapshot_receipt_does_not_block_0800_refresh(self):
+        entry = self.snapshot()
+        entry['generated_at'] = entry['date'] + 'T02:42:00+08:00'
+        write_json(self.site / 'data/reports.json', [entry])
+        prepare(self.site, self.receipt, NOW, 'push')
+        write_json(self.receipt, self.verified_receipt(report_identity(self.site, entry)))
+        before = (self.site / entry['path']).read_bytes()
+        self.assertEqual(prepare(self.site, self.receipt, NOW.replace(hour=8, minute=0), 'workflow_dispatch')[0], 'generate')
+        self.assertEqual((self.site / entry['path']).read_bytes(), before)
+
+    def test_0800_utc_timestamp_is_eligible_and_partial_is_not_requeried(self):
+        entry = self.snapshot()
+        entry.update(generated_at=entry['date'] + 'T00:00:00+00:00', status='partial')
+        write_json(self.site / 'data/reports.json', [entry])
+        self.decide()
+        write_json(self.receipt, self.verified_receipt(report_identity(self.site, entry)))
+        self.assertEqual(self.decide(), 'skip')
+
+    def test_direct_update_before_0800_never_queries_or_publishes(self):
+        from pmot.__main__ import update
+        with patch('pmot.__main__.trading_day', side_effect=AssertionError('Too early')):
+            self.assertFalse(update(self.site, NOW.replace(hour=2, minute=42), object()))
+        self.assertFalse(self.site.exists())
+
+    def test_early_generation_is_premature_even_if_deployed_after_0800(self):
+        receipt = {'status': 'success', 'report': {'date': '2026-11-11'},
+                   'generated_at': '2026-11-11T02:42:00+08:00',
+                   'deployment_completed_at': '2026-11-11T08:01:00+08:00'}
+        self.assertEqual(timeliness(receipt, '2026-11-11')['status'], 'premature')
+
+    def test_early_trigger_offset_is_not_reported_as_zero_delay(self):
+        timing = self.root / 'timing.json'
+        env = {'GITHUB_EVENT_NAME': 'schedule', 'TRIGGER_SCHEDULE': '0 8 * * *',
+               'RUN_CREATED_AT': '2026-11-10T18:41:46Z', 'REBUILD_ONLY': 'false'}
+        args = ['delivery', 'prepare', '--site', str(self.site), '--timing', str(timing)]
+        with patch('pmot.delivery.datetime') as dt, patch.dict(os.environ, env), patch('sys.argv', args):
+            dt.now.return_value = NOW.replace(hour=2, minute=42)
+            dt.fromisoformat.side_effect = datetime.fromisoformat
+            main()
+        record = json.loads(timing.read_text(encoding='utf-8'))
+        self.assertEqual(record['decision'], 'skip')
+        self.assertLess(record['trigger_offset_seconds'], 0)
+        self.assertIsNone(record['trigger_delay_seconds'])
+        self.assertEqual(record['market_state'], 'not_checked')
+
     def test_no_report_generates_but_yesterday_is_not_reused(self):
         self.assertEqual(self.decide(), 'generate')
         self.snapshot('2026-11-10')

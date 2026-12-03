@@ -178,3 +178,20 @@ test('stale scheduled event does not trigger and 08:55 missing raises an alert',
     assert.equal(JSON.parse(logs.at(-1)).alert, true);
   } finally { console.log = original; console.error = originalError; }
 });
+
+test('pre-0800 successful receipt cannot suppress the morning dispatch', async () => {
+  const earlyEntry = {...entry, generated_at: `${day}T02:42:00+08:00`};
+  const earlyReceipt = {...receipt, generated_at: earlyEntry.generated_at, deployment_completed_at: `${day}T08:01:00+08:00`};
+  const f = fixture({received: earlyReceipt, entries: [earlyEntry], site: earlyReceipt});
+  const result = await execute(env, {now, dispatch: true, fetcher: f.fetcher});
+  assert.equal(result.state, 'requested');
+  assert.ok(f.requests.some(r => r.method === 'POST'));
+});
+
+test('0800 boundary in UTC is accepted as a morning snapshot', async () => {
+  const currentEntry = {...entry, generated_at: `${day}T00:00:00Z`};
+  const currentReceipt = {...receipt, generated_at: currentEntry.generated_at};
+  const f = fixture({received: currentReceipt, entries: [currentEntry], site: currentReceipt});
+  assert.equal((await execute(env, {now, dispatch: true, fetcher: f.fetcher})).state, 'delivered');
+  assert.ok(!f.requests.some(r => r.method === 'POST'));
+});

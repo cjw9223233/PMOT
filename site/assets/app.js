@@ -60,8 +60,10 @@
       const completed = new Date(receipt.deployment_completed_at);
       const known = Number.isFinite(completed.getTime()) && Number.isFinite(deadline.getTime());
       const late = known && completed >= deadline;
-      panel.append(known ? (late ? ' 本次部署時效：逾 09:00。' : ' 本次部署時效：09:00 前完成。') : ' 本次部署時效：未確認。');
-      panel.classList.toggle('historical', late || !known);
+      const generated = new Date(delivery.generated_at);
+      const premature = generated < new Date(`${delivery.report.date}T08:00:00+08:00`);
+      panel.append(premature ? ' 本次快照早於 08:00，尚不算正式盤前更新。' : known ? (late ? ' 本次部署時效：逾 09:00。' : ' 本次部署時效：09:00 前完成。') : ' 本次部署時效：未確認。');
+      panel.classList.toggle('historical', premature || late || !known);
     }
     if (/^https:\/\/github\.com\/cjw9223233\/PMOT\/actions\/runs\/\d+$/.test(delivery.run_url)) {
       const link = document.createElement('a');

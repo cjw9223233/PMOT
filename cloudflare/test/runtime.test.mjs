@@ -45,7 +45,7 @@ test('workerd verifies receipt and public Pages version without forwarding GitHu
     {name: 'mock', modules: true, script: `export default {fetch(request) {
       const url=new URL(request.url);
       const date=new Date(Date.now()+8*3600000).toISOString().slice(0,10);
-      const stamp=date+'T00:00:00+08:00';
+      const stamp=date+'T08:00:00+08:00';
       const report={date,content:'data/report.html',sha256:'a'.repeat(64),website_sha256:'b'.repeat(64)};
       const receipt={status:'success',report,run_id:'123',run_attempt:'1',generated_at:stamp,deployment_completed_at:stamp};
       if(request.method!=='GET') return new Response('Unexpected mutation',{status:500});
@@ -62,8 +62,10 @@ test('workerd verifies receipt and public Pages version without forwarding GitHu
   t.after(() => mf.dispose());
   const app = await mf.getWorker('entry');
   const result = await app.fetch('https://worker.example/check', {method: 'POST', headers: {Authorization: 'Bearer synthetic-check'}});
-  assert.equal(result.status, 200);
-  assert.equal((await result.json()).state, 'delivered');
+  // workerd 使用真實時鐘；08:00 前的當日快照不可提前視為已交付。
+  const localHour = new Date(Date.now() + 8 * 3600000).getUTCHours();
+  assert.equal(result.status, localHour >= 8 ? 200 : 503);
+  assert.equal((await result.json()).state, localHour >= 8 ? 'delivered' : 'missing');
 });
 
 test('static site and history coexist with health and protected check routes', async t => {
