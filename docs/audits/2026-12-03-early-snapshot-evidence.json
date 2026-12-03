@@ -173,5 +173,127 @@
     "tx": "TX official trading date not current",
     "treasury": "HTTPError: HTTP Error 404: Not Found"
   },
-  "treasury_new_source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv"
+  "treasury_new_source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv",
+  "recovery": {
+    "public_check": {
+      "check": {
+        "state": "delivered",
+        "day": "2026-12-03",
+        "run_id": "47053753941",
+        "completed_at": "2026-12-03T14:57:06+08:00",
+        "before_open": false
+      },
+      "entry": {
+        "date": "2026-12-03",
+        "generated_at": "2026-12-03T14:56:21+08:00",
+        "content": "data/2026-12-03_145621.html",
+        "path": "reports/2026-12-03_145621.html",
+        "status": "verified"
+      },
+      "observed_at": "2026-12-03T14:58:14.6566165+08:00",
+      "missing_banner": false,
+      "content_status": 200,
+      "manifest_status": 200,
+      "check_http": 503
+    },
+    "receipt": {
+      "event": "workflow_dispatch",
+      "schedule": "",
+      "target_at": "2026-12-03T08:00:00+08:00",
+      "workflow_started_at": "2026-12-03T06:55:20Z",
+      "run_created_at": "2026-12-03T06:55:20Z",
+      "date": "2026-12-03",
+      "market_state": "open",
+      "trigger_source": "manual",
+      "external_requested_at": null,
+      "rebuild_only": false,
+      "prepared_at": "2026-12-03T14:56:14+08:00",
+      "decision": "generate",
+      "run_url": "https://github.com/cjw9223233/PMOT/actions/runs/47053753941",
+      "run_id": "47053753941",
+      "run_attempt": "1",
+      "reason": "今日尚無 08:00 後的有效快照",
+      "report": {
+        "date": "2026-12-03",
+        "content": "data/2026-12-03_145621.html",
+        "sha256": "56b3c35b726e5b5f8f6f5af8a72d92cc6a869dc4c5784fcc4e21ab53ddcd03e6",
+        "website_sha256": "8b3787df148dc5989fda55972c61df24df968085ad8d439f6bfc586c01e6a2db"
+      },
+      "generated_at": "2026-12-03T14:56:21+08:00",
+      "deployment_requested_at": "2026-12-03T14:56:21+08:00",
+      "status": "success",
+      "required_targets": [
+        "github_pages",
+        "cloudflare"
+      ],
+      "targets": {
+        "github_pages": {
+          "status": "verified",
+          "url": "https://cjw9223233.github.io/PMOT",
+          "verified_at": "2026-12-03T06:57:03.328Z",
+          "files": 8
+        },
+        "cloudflare": {
+          "status": "verified",
+          "url": "https://pmot-independent-trigger.cjw-9223233.workers.dev",
+          "verified_at": "2026-12-03T06:57:04.060Z",
+          "files": 8
+        }
+      },
+      "deployment_completed_at": "2026-12-03T14:57:06+08:00",
+      "timeliness": {
+        "deadline_at": "2026-12-03T09:00:00+08:00",
+        "status": "late",
+        "deployment_completed_at": "2026-12-03T14:57:06+08:00",
+        "late_seconds": 21426
+      }
+    },
+    "source_status": {
+      "sp500": {
+        "ok": true,
+        "date": "2026-12-02",
+        "source_format": null
+      },
+      "nasdaq": {
+        "ok": true,
+        "date": "2026-12-02",
+        "source_format": null
+      },
+      "dow": {
+        "ok": true,
+        "date": "2026-12-02",
+        "source_format": null
+      },
+      "tsm": {
+        "ok": true,
+        "date": "2026-12-02",
+        "source_format": null
+      },
+      "sox": {
+        "ok": true,
+        "date": "2026-12-02",
+        "source_format": null
+      },
+      "tx": {
+        "ok": true,
+        "date": "2026-12-03",
+        "source_format": null
+      },
+      "spot": {
+        "ok": true,
+        "date": "2026-12-02",
+        "source_format": null
+      },
+      "treasury": {
+        "ok": true,
+        "date": "2026-12-02",
+        "source_format": "Treasury annual CSV"
+      },
+      "dxy": {
+        "ok": true,
+        "date": "2026-12-03",
+        "source_format": null
+      }
+    }
+  }
 }
