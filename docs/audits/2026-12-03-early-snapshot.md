@@ -28,3 +28,17 @@
 ## 尚待驗證與最小接續
 
 本紀錄建立時尚未合併／部署，不能將本機測試當作上線。最小接續是 PR CI 通過後合併，查核雙站部署，再一般手動觸發每日流程，重新查詢今日行情並核對新報告的來源狀態。今日修復是實際時間補跑，不得宣稱 09:00 前完成。下一交易日 08:00 的真實時效仍待實際查核。
+
+## 追加：修正上線與今日恢復結果
+
+- [PR #18](https://github.com/cjw9223233/PMOT/pull/18) 已 Squash 合併，修正 commit `38715b4b6acb89ae82e5478e2d7bb268cad36584`；[CI 47053606375](https://github.com/cjw9223233/PMOT/actions/runs/47053606375) test／worker 成功，含 Wrangler dry-run。
+- [程式部署 47053742136](https://github.com/cjw9223233/PMOT/actions/runs/47053742136) 成功後，[一般手動補跑 47053753941](https://github.com/cjw9223233/PMOT/actions/runs/47053753941) 重新查官方交易日與行情；沒有刪除或改寫凌晨快照。
+- 新報告 `2026-12-03_145621`：14:56:21 產出，9/9 組資料通過程式檢查；原六組缺漏均恢復。美股、ADR、SOX 為 12/02 已完成日，TX 為 12/03 完成夜盤，Treasury 為 12/02 官方年度 CSV。這不代表所有來源皆有獨立交叉驗證。
+- 雙站公開比對於 14:57:04 成功，成功收據確認 14:57:06，Pages 與 Cloudflare 都 verified、各核對 8 個檔案。真實補跑已逾 09:00，時效為 late。
+- 於 14:58:14（Asia/Taipei）直接讀取 Cloudflare manifest 與新片段，HTTP 均 200，最新清單指向 14:56:21 的 verified 報告，沒有來源缺漏數字警示。授權唯讀 /check 回 delivered、新 run_id、before_open=false；HTTP 503 是逾時告警，並非部署失敗。
+- 實際查核命令：`gh run watch 47053753941 --exit-status --interval 8`、`gh run view 47053753941 --json status,conclusion`，均結束碼 0、結果 success；根目錄以 PowerShell `Invoke-WebRequest` 讀取 `/data/reports.json`、新內容及授權 POST `/check`，命令結束碼 0，回應摘要已追加至 JSON 證據，不含授權值。
+- 187 個文件相對連結、UTF-8、圍欄、去敏 JSON 與 `git diff --check` 通過。本機測試中曾發現 workerd 舊測試以凌晨 00:00 模擬成功收據，已修正 fixture 及其時段預期；重跑後 32 項通過，沒有略過該測試。
+
+前後狀態：原先僅有凌晨 partial 快照且被當作準時；現在新快照資料齊全、雙站已公開驗證，但明確記錄下午補跑。舊證據仍保留於上文與 JSON 原欄位。
+
+剩餘限制：未在這次執行互動式瀏覽器驗收；前端使用實際程式的事件測試，公開內容由 runner HTTPS 比對。下一個正常交易日的真實 08:00 喚醒與 09:00 前交付尚待發生，不能以今天手動補跑替代。最小接續為查該交易日 Cloudflare、Actions timing、最新快照與雙站收據。
