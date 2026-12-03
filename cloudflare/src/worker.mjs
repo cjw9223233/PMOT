@@ -31,6 +31,7 @@ export function receiptMatches(receipt, entries, day, now) {
     /^[a-f0-9]{64}$/.test(receipt.report.website_sha256 || '') &&
     validTime(receipt.generated_at) && validTime(receipt.deployment_completed_at) &&
     taipeiDate(new Date(receipt.generated_at)) === day &&
+    Date.parse(receipt.generated_at) >= Date.parse(`${day}T08:00:00+08:00`) &&
     Date.parse(receipt.generated_at) <= Date.parse(receipt.deployment_completed_at) &&
     Date.parse(receipt.deployment_completed_at) <= now.getTime());
 }

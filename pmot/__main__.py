@@ -13,6 +13,7 @@ import sys
 from .http import Fetcher, parallel
 from .sources import TAIPEI, trading_day, yahoo_close, dxy, treasury, tx, spot
 from .render import publish, build_index
+from .schedule import EARLY_REASON, reporting_started
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -36,6 +37,10 @@ def update(site, now=None, fetch=None):
     所有來源查核發生在 publish 前；publish 自身尚不是整批原子寫檔。
     """
     now = now or datetime.now(TAIPEI)
+    if not reporting_started(now):
+        github_output(False)
+        print('SKIP: ' + EARLY_REASON)
+        return False
     fetch = fetch or Fetcher(now)
     # 交易日是整次工作的前置條件，不能等到寫報告時才補查。
     gate = trading_day(fetch, now)

@@ -228,3 +228,38 @@ class PublicationTests(TestCase):
             with patch('pmot.__main__.trading_day',side_effect=ValueError('calendar unavailable')):
                 with self.assertRaises(ValueError): update(p,NOW,object())
             self.assertEqual((p/'index.html').read_text(encoding='utf-8'),'keep')
+
+
+class TreasuryCsvTests(TestCase):
+    def test_named_columns_reordered_and_changes_in_basis_points(self):
+        from pmot.sources import parse_treasury_csv
+        value = parse_treasury_csv('Date,2 Yr,10 Yr\n11/03/2026,3,4.95\n11/02/2026,3,4.91\n', NOW)
+        self.assertEqual(value['date'], '2026-11-03')
+        self.assertAlmostEqual(value['basis_points'], 4)
+
+    def test_missing_headers_stale_future_and_conflicts_are_rejected(self):
+        from pmot.sources import parse_treasury_csv
+        for text in ['Date,10 Year\n11/03/2026,4.95',
+                     'Date,10 Yr\n10/01/2026,4.9\n10/02/2026,4.8',
+                     'Date,10 Yr\n12/01/2026,4.9\n12/02/2026,4.8',
+                     'Date,10 Yr\n11/03/2026,4.9\n11/03/2026,4.8']:
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                parse_treasury_csv(text, NOW)
+
+    def test_january_combines_prior_year_and_skips_missing_observations(self):
+        from pmot.sources import parse_treasury_csv
+        now = datetime(2027, 1, 5, 8, tzinfo=TAIPEI)
+        result = parse_treasury_csv(['Date,10 Yr\n01/04/2027,4.9',
+                                     'Date,10 Yr\n12/31/2026,4.8\n12/30/2026,N/A'], now)
+        self.assertEqual(result['previous_date'], '2026-12-31')
+        self.assertAlmostEqual(result['basis_points'], 10)
+
+    def test_official_csv_failure_uses_valid_xml_without_mixing_sources(self):
+        from pmot.sources import treasury
+        class Fetch:
+            def text(self, url):
+                if url.endswith('.csv'): raise ValueError('synthetic outage')
+                return '<feed xmlns="http://www.w3.org/2005/Atom"><entry><NEW_DATE>2026-11-02</NEW_DATE><BC_10YEAR>4.91</BC_10YEAR></entry><entry><NEW_DATE>2026-11-03</NEW_DATE><BC_10YEAR>4.95</BC_10YEAR></entry></feed>'
+        value = treasury(Fetch(), NOW)
+        self.assertEqual(value['source_format'], 'Treasury annual XML')
+        self.assertAlmostEqual(value['basis_points'], 4)
