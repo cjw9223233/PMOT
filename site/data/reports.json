@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-04",
+    "generated_at": "2026-12-04T08:00:56+08:00",
+    "content": "data/2026-12-04_080056.html",
+    "path": "reports/2026-12-04_080056.html",
+    "status": "verified"
+  },
+  {
     "date": "2026-12-03",
     "generated_at": "2026-12-03T14:56:21+08:00",
     "content": "data/2026-12-03_145621.html",
