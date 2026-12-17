@@ -1,28 +1,28 @@
 {
   "event": "workflow_dispatch",
   "schedule": "",
-  "target_at": "2026-12-16T08:00:00+08:00",
-  "workflow_started_at": "2026-12-16T00:00:27Z",
-  "run_created_at": "2026-12-16T00:00:27Z",
-  "date": "2026-12-16",
+  "target_at": "2026-12-17T08:00:00+08:00",
+  "workflow_started_at": "2026-12-17T00:00:30Z",
+  "run_created_at": "2026-12-17T00:00:30Z",
+  "date": "2026-12-17",
   "market_state": "open",
   "trigger_source": "cloudflare",
-  "external_requested_at": "2026-12-16T00:00:23.820Z",
+  "external_requested_at": "2026-12-17T00:00:23.784Z",
   "rebuild_only": false,
-  "prepared_at": "2026-12-16T08:00:36+08:00",
+  "prepared_at": "2026-12-17T08:00:40+08:00",
   "decision": "generate",
-  "run_url": "https://github.com/cjw9223233/PMOT/actions/runs/49679245242",
-  "run_id": "49679245242",
+  "run_url": "https://github.com/cjw9223233/PMOT/actions/runs/49937076757",
+  "run_id": "49937076757",
   "run_attempt": "1",
   "reason": "今日尚無 08:00 後的有效快照",
   "report": {
-    "date": "2026-12-16",
-    "content": "data/2026-12-16_080043.html",
-    "sha256": "96f0036b8b9723e8fb3a10c0451b6885ba4e20169a885403162e9552a37043b3",
-    "website_sha256": "ee0c13b79f2b1e01bc8c83ff343d5d0b1a40d896751fc6b120cdf4d237f4fffd"
+    "date": "2026-12-17",
+    "content": "data/2026-12-17_080048.html",
+    "sha256": "bd94950bd78665efd95865793effeacf84caea8deab4493bfc50256fd0d41bdc",
+    "website_sha256": "73de55f2e5dc348ed2250ad89addb137edef6ea11de5e00f6b843c4b57c3502a"
   },
-  "generated_at": "2026-12-16T08:00:43+08:00",
-  "deployment_requested_at": "2026-12-16T08:00:43+08:00",
+  "generated_at": "2026-12-17T08:00:48+08:00",
+  "deployment_requested_at": "2026-12-17T08:00:48+08:00",
   "status": "success",
   "required_targets": [
     "github_pages",
@@ -32,21 +32,21 @@
     "github_pages": {
       "status": "verified",
       "url": "https://cjw9223233.github.io/PMOT",
-      "verified_at": "2026-12-16T00:01:27.281Z",
+      "verified_at": "2026-12-17T00:01:27.161Z",
       "files": 8
     },
     "cloudflare": {
       "status": "verified",
       "url": "https://pmot-independent-trigger.cjw-9223233.workers.dev",
-      "verified_at": "2026-12-16T00:01:28.950Z",
+      "verified_at": "2026-12-17T00:01:28.396Z",
       "files": 8
     }
   },
-  "deployment_completed_at": "2026-12-16T08:01:30+08:00",
+  "deployment_completed_at": "2026-12-17T08:01:28+08:00",
   "timeliness": {
-    "deadline_at": "2026-12-16T09:00:00+08:00",
+    "deadline_at": "2026-12-17T09:00:00+08:00",
     "status": "on_time",
-    "deployment_completed_at": "2026-12-16T08:01:30+08:00",
+    "deployment_completed_at": "2026-12-17T08:01:28+08:00",
     "late_seconds": 0
   }
 }
