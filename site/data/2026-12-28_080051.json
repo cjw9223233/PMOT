@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-28",
+  "scheduled_time": "08:00 Asia/Taipei",
+  "cutoff": "2026-12-28T08:00:51+08:00",
+  "generated_at": "2026-12-28T08:00:51+08:00",
+  "gate": {
+    "open": true,
+    "reason": "TWSE 當年度行事曆未列休市",
+    "calendar_url": "https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?response=json&date=20260101",
+    "notice_url": "https://openapi.twse.com.tw/v1/news/newsList",
+    "scanned_notices": []
+  },
+  "quotes": {
+    "sp500": {
+      "ok": true,
+      "symbol": "^GSPC",
+      "value": 7430.93017578125,
+      "previous": 7378.43994140625,
+      "previous_date": "2026-12-23",
+      "date": "2026-12-24",
+      "change": 52.490234375,
+      "percent": 0.7114001711992834,
+      "unit": "點",
+      "time": "2026-12-24T13:41:06-05:00（來源常規行情最後更新，非保證最後一筆成交時間）",
+      "status": "已完成交易日收盤；日線資料，非盤後",
+      "calculation": "漲跌自行計算：本日收盤 − 前日收盤；漲跌幅＝差額 ÷ 前日收盤 × 100。交易所最後一筆成交時分未另提供；不假定提早收盤日也在 16:00 收盤。",
+      "sources": [
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=1mo&interval=1d",
+        "https://finance.yahoo.com/quote/%5EGSPC/"
+      ]
+    },
+    "nasdaq": {
+      "ok": true,
+      "symbol": "^IXIC",
+      "value": 25187.150390625,
+      "previous": 25028.9609375,
+      "previous_date": "2026-12-23",
+      "date": "2026-12-24",
+      "change": 158.189453125,
+      "percent": 0.6320256502857502,
+      "unit": "點",
+      "time": "2026-12-24T14:15:59-05:00（來源常規行情最後更新，非保證最後一筆成交時間）",
+      "status": "已完成交易日收盤；日線資料，非盤後",
+      "calculation": "漲跌自行計算：本日收盤 − 前日收盤；漲跌幅＝差額 ÷ 前日收盤 × 100。交易所最後一筆成交時分未另提供；不假定提早收盤日也在 16:00 收盤。",
+      "sources": [
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=1mo&interval=1d",
+        "https://finance.yahoo.com/quote/%5EIXIC/"
+      ]
+    },
+    "dow": {
+      "ok": true,
+      "symbol": "^DJI",
+      "value": 50539.1484375,
+      "previous": 50106.4609375,
+      "previous_date": "2026-12-23",
+      "date": "2026-12-24",
+      "change": 432.6875,
+      "percent": 0.8635363422288211,
+      "unit": "點",
+      "time": "2026-12-24T13:50:51-05:00（來源常規行情最後更新，非保證最後一筆成交時間）",
+      "status": "已完成交易日收盤；日線資料，非盤後",
+      "calculation": "漲跌自行計算：本日收盤 − 前日收盤；漲跌幅＝差額 ÷ 前日收盤 × 100。交易所最後一筆成交時分未另提供；不假定提早收盤日也在 16:00 收盤。",
+      "sources": [
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=1mo&interval=1d",
+        "https://finance.yahoo.com/quote/%5EDJI/"
+      ]
+    },
+    "tsm": {
+      "ok": true,
+      "symbol": "TSM",
+      "value": 348.1099853515625,
+      "previous": 349.8500061035156,
+      "previous_date": "2026-12-23",
+      "date": "2026-12-24",
+      "change": -1.740020751953125,
+      "percent": -0.4973619327130363,
+      "unit": "USD",
+      "time": "2026-12-24T13:00:02-05:00（來源常規行情最後更新，非保證最後一筆成交時間）",
+      "status": "已完成交易日收盤；日線資料，非盤後",
+      "calculation": "漲跌自行計算：本日收盤 − 前日收盤；漲跌幅＝差額 ÷ 前日收盤 × 100。交易所最後一筆成交時分未另提供；不假定提早收盤日也在 16:00 收盤。",
+      "sources": [
+        "https://query1.finance.yahoo.com/v8/finance/chart/TSM?range=1mo&interval=1d",
+        "https://finance.yahoo.com/quote/TSM/"
+      ]
+    },
+    "sox": {
+      "ok": true,
+      "symbol": "^SOX",
+      "value": 9743.25,
+      "previous": 9831.26953125,
+      "previous_date": "2026-12-23",
+      "date": "2026-12-24",
+      "change": -88.01953125,
+      "percent": -0.8953017814252617,
+      "unit": "點",
+      "time": "2026-12-24T14:15:59-05:00（來源常規行情最後更新，非保證最後一筆成交時間）",
+      "status": "已完成交易日收盤；日線資料，非盤後",
+      "calculation": "漲跌自行計算：本日收盤 − 前日收盤；漲跌幅＝差額 ÷ 前日收盤 × 100。交易所最後一筆成交時分未另提供；不假定提早收盤日也在 16:00 收盤。",
+      "sources": [
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=1mo&interval=1d",
+        "https://finance.yahoo.com/quote/%5ESOX/"
+      ]
+    },
+    "tx": {
+      "ok": true,
+      "symbol": "TX",
+      "contract": "202701",
+      "value": 37988.0,
+      "change": -299.0,
+      "percent": -0.78,
+      "open": 38190.0,
+      "high": 38746.0,
+      "low": 37901.0,
+      "date": "2026-12-28",
+      "session_start": "2026-12-24 15:00 +08:00",
+      "session_end": "2026-12-25T05:00:00+08:00",
+      "time": "2026-12-25T05:00:00+08:00",
+      "unit": "點",
+      "status": "已結束的盤後交易時段；官方最後成交價，非結算價",
+      "calculation": "漲跌與百分比採期交所原欄位；比較基準定義未另行核實。最後一筆成交時分未提供，夜盤結束時間不等於最後成交時間。",
+      "sources": [
+        "https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryType=2&marketCode=1&commodity_id=TX&queryDate=2026%2F12%2F28",
+        "https://www.tradingview.com/symbols/TAIFEX-TX1!/"
+      ]
+    },
+    "spot": {
+      "ok": true,
+      "date": "2026-12-24",
+      "value": 38040.02,
+      "sources": [
+        "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK"
+      ]
+    },
+    "treasury": {
+      "ok": true,
+      "symbol": "US 10Y",
+      "value": 5.04,
+      "previous": 5.03,
+      "date": "2026-12-24",
+      "previous_date": "2026-12-23",
+      "change": 0.009999999999999787,
+      "basis_points": 0.9999999999999787,
+      "unit": "%",
+      "time": "官方每日值；精確發布時分未提供",
+      "status": "Treasury 10 Yr Par Yield Curve；非即時在券殖利率",
+      "calculation": "自行計算：百分點差 × 100 ＝ 基點。採官方百分比單位，未對未取得的 ^TNX 做乘除 10 換算。",
+      "sources": [
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv",
+        "https://finance.yahoo.com/quote/%5ETNX/"
+      ],
+      "source_format": "Treasury annual CSV"
+    },
+    "dxy": {
+      "ok": true,
+      "symbol": "DX-Y.NYB",
+      "value": 106.145,
+      "previous": 106.05999755859375,
+      "previous_date": "2026-12-24",
+      "date": "2026-12-27",
+      "time": "2026-12-28T07:50:45+08:00",
+      "change": 0.08500244140624602,
+      "percent": 0.08014561886000582,
+      "unit": "點",
+      "status": "最新行情快照；來源延遲狀態未確認，非正式收盤",
+      "calculation": "自行計算，以同來源上一個日期別收盤為比較基準。",
+      "sources": [
+        "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=1mo&interval=1d",
+        "https://www.tradingview.com/symbols/TVC-DXY/",
+        "https://finance.yahoo.com/quote/DX-Y.NYB/"
+      ]
+    }
+  },
+  "source_audit": [
+    {
+      "url": "https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?response=json&date=20260101",
+      "retrieved_at": "2026-12-28T08:00:49.454871+08:00",
+      "status": "ok",
+      "sha256": "7fefe785ea7155a5004a2eb74486ad865ea5c4b5f02ee0cffbbdacb1ca2ea390"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/news/newsList",
+      "retrieved_at": "2026-12-28T08:00:50.865161+08:00",
+      "status": "ok",
+      "sha256": "e46cdd15c3cd115c858160f78f77b5f48c9fc206c616988a81486843f3b75465"
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=1mo&interval=1d",
+      "retrieved_at": "2026-12-28T08:00:50.925328+08:00",
+      "status": "ok",
+      "sha256": "40178370db404b28a1ec8f054c4758df54ed760338b3435a276f89b9a0bd50d9"
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=1mo&interval=1d",
+      "retrieved_at": "2026-12-28T08:00:50.929701+08:00",
+      "status": "ok",
+      "sha256": "89328a7e8fb93f71a74ce524365fb65c6856ecfb48d78cd33a8c0315e43bfd39"
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=1mo&interval=1d",
+      "retrieved_at": "2026-12-28T08:00:50.930960+08:00",
+      "status": "ok",
+      "sha256": "cca66210dd6c1947cf9631a5710ea588c6130890a42a7a486dc372cf4e94d065"
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=1mo&interval=1d",
+      "retrieved_at": "2026-12-28T08:00:50.932232+08:00",
+      "status": "ok",
+      "sha256": "6afd4d93b41d2d041eb289efd46324aa919149139845bc907f32010831e9220e"
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=1mo&interval=1d",
+      "retrieved_at": "2026-12-28T08:00:50.933856+08:00",
+      "status": "ok",
+      "sha256": "e58401cfa3488ae67200bb1835143bd51fcebfe5201bdd9568e8742a0fb490fd"
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TSM?range=1mo&interval=1d",
+      "retrieved_at": "2026-12-28T08:00:50.943959+08:00",
+      "status": "ok",
+      "sha256": "0c2bce396a5255db749f37a64cb967dc535be1b9b634ab51302f753bba45f207"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv",
+      "retrieved_at": "2026-12-28T08:00:50.987315+08:00",
+      "status": "ok",
+      "sha256": "55fe5052bd6851db2d4591cb35d3ee2fc1b374d04e2d6a08ad8d5aa86a6c2bc7"
+    },
+    {
+      "url": "https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryType=2&marketCode=1&commodity_id=TX&queryDate=2026%2F12%2F28",
+      "retrieved_at": "2026-12-28T08:00:51.565951+08:00",
+      "status": "ok",
+      "sha256": "338bc202302551aeb8ad01c39af508c4ca69f320fd254dda9118ad058ef524b0"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+      "retrieved_at": "2026-12-28T08:00:51.636359+08:00",
+      "status": "ok",
+      "sha256": "d2e78c1bc5a9ad70aa9465383b5f1a7d58faed4958ccfc37f4d96b59cc058796"
+    }
+  ]
+}
